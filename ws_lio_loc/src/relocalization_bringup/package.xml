@@ -3,12 +3,16 @@
 <package format="3">
   <name>relocalization_bringup</name>
   <version>0.0.0</version>
-  <description>Bringup package for relocalization with spark_fast_lio</description>
+  <description>Mapping and fixed-map relocalization tools for FAST-LIO</description>
   <maintainer email="wdc3iii@gmail.com">Will Compton</maintainer>
   <license>BSD-3-Clause</license>
 
-  <exec_depend>spark_fast_lio</exec_depend>
+  <exec_depend>fast_lio</exec_depend>
+  <exec_depend>scan_lock</exec_depend>
   <exec_depend>rviz2</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
