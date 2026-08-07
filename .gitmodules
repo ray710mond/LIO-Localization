@@ -1,9 +1,9 @@
 [submodule "ws_lio_loc/src/scan_lock"]
 	path = ws_lio_loc/src/scan_lock
-	url = https://github.com/wdc3iii/ScanLock.git
+	url = https://github.com/ray710mond/ScanLock.git
 [submodule "ws_lio_loc/src/spark-fast-lio"]
 	path = ws_lio_loc/src/spark-fast-lio
-	url = https://github.com/wdc3iii/spark-fast-lio.git
+	url = https://github.com/ray710mond/spark-fast-lio.git
 [submodule "ws_lio_loc/src/FAST_LIO"]
 	path = ws_lio_loc/src/FAST_LIO
-	url = https://github.com/wdc3iii/FAST_LIO.git
+	url = https://github.com/ray710mond/FAST_LIO.git
