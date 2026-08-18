@@ -25,7 +25,8 @@
 #include <glim/mapping/global_mapping.hpp>
 #include <glim/util/config.hpp>
 
-#include <glk/io/ply_io.hpp>
+#include <pcl/io/ply_io.h>
+#include <pcl/point_types.h>
 
 #include <gtsam_points/types/point_cloud.hpp>
 
@@ -136,23 +137,24 @@ int main(int argc, char** argv) {
     return 1;
   }
 
-  glk::PLYData ply;
-  ply.vertices.reserve(points->size());
   const bool has_intensities = points->has_intensities();
-  if (has_intensities) {
-    ply.intensities.reserve(points->size());
-  }
+  pcl::PointCloud<pcl::PointXYZI> ply;
+  ply.reserve(points->size());
   for (size_t i = 0; i < points->size(); ++i) {
-    ply.vertices.push_back(points->points[i].head<3>().cast<float>());
-    if (has_intensities) {
-      ply.intensities.push_back(static_cast<float>(points->intensities[i]));
-    }
+    pcl::PointXYZI point;
+    point.x = static_cast<float>(points->points[i].x());
+    point.y = static_cast<float>(points->points[i].y());
+    point.z = static_cast<float>(points->points[i].z());
+    point.intensity = has_intensities
+                          ? static_cast<float>(points->intensities[i])
+                          : 0.0F;
+    ply.push_back(point);
   }
 
   std::cout << "[INFO] writing PLY: " << out_ply << " (" << points->size()
             << " points" << (has_intensities ? ", with intensities" : "")
             << ")\n";
-  if (!glk::save_ply_binary(out_ply, ply)) {
+  if (pcl::io::savePLYFileBinary(out_ply, ply) != 0) {
     std::cerr << "[ERROR] failed to write PLY: " << out_ply << "\n";
     return 1;
   }

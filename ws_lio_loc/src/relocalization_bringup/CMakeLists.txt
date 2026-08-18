@@ -82,7 +82,8 @@ if(glim_FOUND)
   add_executable(glim_optimize_export
     relocalization_bringup/glim_optimize_export.cpp
   )
-  target_link_libraries(glim_optimize_export glim::glim)
+  target_link_libraries(glim_optimize_export glim::glim ${PCL_LIBRARIES})
+  target_include_directories(glim_optimize_export PRIVATE ${PCL_INCLUDE_DIRS})
   target_compile_features(glim_optimize_export PRIVATE cxx_std_17)
   list(APPEND _optional_targets glim_optimize_export)
   message(STATUS "glim found — building glim_optimize_export")
